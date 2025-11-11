@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Base Design Tokens (HSL for Tailwind's hsl(var(--x))) ---- */
+@layer base {
+  :root {
+    /* Light (warm & minimal) */
+    --background: 0 0% 100%;
+    --foreground: 220 9% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 9% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 9% 10%;
+
+    /* Accent/brand (will be set by ThemePanel) */
+    --primary: 165 17% 56%;            /* fallback: olive-ish (≈ #84A59D) */
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 220 9% 96%;
+    --secondary-foreground: 220 9% 10%;
+    --muted: 220 9% 96%;
+    --muted-foreground: 220 9% 45%;
+
+    --accent: var(--primary);
+    --accent-foreground: var(--primary-foreground);
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 9% 90%;
+    --input: 220 9% 80%;
+    --ring: var(--primary);
+
+    --radius: 0.5rem;
+  }
+
+  /* Warm Dark (olive-tinted) */
+  :root.dark {
+    --background: 168 27% 7%;         /* deep olive charcoal */
+    --foreground: 0 0% 96%;
+
+    --card: 168 23% 10%;
+    --card-foreground: 0 0% 96%;
+    --popover: 168 23% 10%;
+    --popover-foreground: 0 0% 96%;
+
+    --secondary: 168 20% 14%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 168 20% 14%;
+    --muted-foreground: 0 0% 80%;
+
+    --border: 168 10% 22%;
+    --input: 168 10% 22%;
+  }
+
+  * { @apply border-border; }
+
+  body {
+    @apply bg-background text-foreground antialiased transition-colors duration-300;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-foreground;
+  }
+
+  /* Make default links react to accent */
+  a { @apply text-foreground hover:text-primary transition-colors; }
+}
+
+/* ---- Floating Theme Panel ---- */
+#theme-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  width: 300px;
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.theme-panel-inner { padding: 12px; display: grid; gap: 10px; }
+
+.theme-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.swatch {
+  width: 28px; height: 28px; border-radius: 8px;
+  border: 1px solid hsl(var(--border));
+  cursor: pointer; transition: transform .15s ease;
+}
+.swatch:hover { transform: scale(1.1); }
