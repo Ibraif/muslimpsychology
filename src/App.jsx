@@ -11,17 +11,30 @@ import Articles from '@/pages/Articles';
 import YouTube from '@/pages/YouTube';
 import BookSession from '@/pages/BookSession';
 import Contact from '@/pages/Contact';
-import ThemePanel from '@/components/ThemePanel';
+import PageWrapper from '@/components/PageWrapper';
+import ThemePanel from '@/components/ThemePanel'; // ← bring back the theme box
 
-const PageLayout = ({ children }) => (
-  <>
-    <Navigation />
-    <main className="flex-grow pt-20">
-      {children}
-    </main>
-    <Footer />
-  </>
-);
+const PageLayout = ({ children }) => {
+  const location = useLocation();
+  const path = location.pathname;
+  const showFooter = path === '/' || path === '/contact'; // footer only on Home + Contact
+
+  return (
+    <>
+      <Navigation />
+      {/* Inner snap scroller (content + conditional footer) */}
+      <PageWrapper>
+        <main className="pt-20">
+          {children}
+        </main>
+        {showFooter && <Footer />}
+      </PageWrapper>
+
+      {/* Fixed, always-on theme panel (sits above everything) */}
+      <ThemePanel />
+    </>
+  );
+};
 
 function App() {
   const location = useLocation();
@@ -38,11 +51,11 @@ function App() {
           <Route path="/contact" element={<PageLayout><Contact /></PageLayout>} />
         </Routes>
       </AnimatePresence>
-      <ThemePanel />
       <Toaster />
     </div>
   );
 }
 
 const Root = () => <Router><App /></Router>;
+
 export default Root;

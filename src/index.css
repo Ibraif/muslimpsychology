@@ -16,8 +16,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 220 9% 10%;
 
-    /* Accent/brand (will be set by ThemePanel) */
-    --primary: 165 17% 56%;            /* fallback: olive-ish (≈ #84A59D) */
+    /* Accent/brand (driven by ThemePanel) */
+    --primary: 165 17% 56%;            /* ≈ #84A59D fallback */
     --primary-foreground: 0 0% 10%;
 
     --secondary: 220 9% 96%;
@@ -40,7 +40,7 @@
 
   /* Warm Dark (olive-tinted) */
   :root.dark {
-    --background: 168 27% 7%;         /* deep olive charcoal */
+    --background: 168 27% 7%;
     --foreground: 0 0% 96%;
 
     --card: 168 23% 10%;
@@ -57,6 +57,15 @@
     --input: 168 10% 22%;
   }
 
+  html, body, #root {
+    height: 100%;
+  }
+
+  /* Hide the outer page scrollbar; inner snap container handles scrolling */
+  body.snap-active {
+    overflow: hidden;
+  }
+
   * { @apply border-border; }
 
   body {
@@ -64,11 +73,9 @@
     font-family: 'Inter', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif text-foreground;
-  }
+  h1, h2, h3, h4, h5, h6 { @apply font-serif text-foreground; }
 
-  /* Make default links react to accent */
+  /* Links respect accent */
   a { @apply text-foreground hover:text-primary transition-colors; }
 }
 
@@ -88,7 +95,6 @@
 }
 
 .theme-panel-inner { padding: 12px; display: grid; gap: 10px; }
-
 .theme-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .swatch {
@@ -97,3 +103,12 @@
   cursor: pointer; transition: transform .15s ease;
 }
 .swatch:hover { transform: scale(1.1); }
+
+/* ===== Hide the inner snap scroller's scrollbar (but keep it scrollable) ===== */
+.snap-container {
+  -ms-overflow-style: none;     /* IE/Edge */
+  scrollbar-width: none;        /* Firefox */
+}
+.snap-container::-webkit-scrollbar {
+  display: none;                /* Chrome/Safari */
+}
